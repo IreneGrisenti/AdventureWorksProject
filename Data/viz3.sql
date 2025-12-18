@@ -1,3 +1,5 @@
+USE AdventureWorks2025
+
 SELECT 
     YEAR(soh.OrderDate) AS År,
     MONTH(soh.OrderDate) AS MånadNr, 

@@ -1,3 +1,5 @@
+USE AdventureWorks2025
+
 SELECT
     pc.Name AS CategoryName,
     SUM(sod.LineTotal) AS TotalRevenueCategory
