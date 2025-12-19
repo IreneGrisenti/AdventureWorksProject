@@ -1,4 +1,4 @@
-USE AdventureWorks2025
+USE AdventureWorks2025;
 
 SELECT 
     YEAR(soh.OrderDate) AS Year,

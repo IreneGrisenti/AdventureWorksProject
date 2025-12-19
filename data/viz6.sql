@@ -1,3 +1,5 @@
+USE AdventureWorks2025;
+
 SELECT
     st.Name AS Region,
     SUM(soh.TotalDue) AS TotSales,
