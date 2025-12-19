@@ -2,7 +2,7 @@ SELECT
     st.Name AS RegionName,
     CASE
         WHEN c.StoreID IS NOT NULL THEN 'Store'
-        ELSE 'Private'
+        ELSE 'Individual'
     END AS CustomerType,
     SUM(soh.TotalDue) / COUNT(DISTINCT soh.SalesOrderID) AS AvgOrderValue
 FROM Sales.SalesTerritory AS st
@@ -17,7 +17,7 @@ GROUP BY
     st.Name,
     CASE
         WHEN c.StoreID IS NOT NULL THEN 'Store'
-        ELSE 'Private'
+        ELSE 'Individual'
     END
 ORDER BY
     AvgOrderValue DESC;
