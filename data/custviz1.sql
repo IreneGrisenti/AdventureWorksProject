@@ -23,14 +23,3 @@ GROUP BY
         ELSE s.Name
     END
 ORDER BY TotSpent DESC;
-
-
-
-SELECT TOP 4 *
-FROM Sales.Customer
-
-SELECT TOP 4 *
-FROM Sales.Store
-
-SELECT TOP 4 *
-FROM Person.Person
