@@ -1,24 +1,23 @@
 USE AdventureWorks2025;
 
-SELECT
-    c.CustomerID,
-    s.Name AS CustomerName,
-    SUM(soh.TotalDue) AS TotRevenue,
-    MAX(soh.OrderDate) AS LastPurchaseDate,
-    DATEDIFF(MONTH, MAX(soh.OrderDate), GETDATE()) AS UnactiveMonths,
+SELECT 
+    soh.CustomerID AS CustomerID,
     CASE
-        WHEN DATEDIFF(MONTH, MAX(soh.OrderDate), GETDATE()) > 12 
-            THEN 'Churned'
-        ELSE 'Active'
-    END AS ChurnStatus
-FROM Sales.Customer AS c 
-INNER JOIN Sales.SalesOrderHeader AS soh
-    ON c.CustomerID = soh.CustomerID
-INNER JOIN Sales.Store AS s
-    ON c.StoreID = s.BusinessEntityID
-WHERE c.StoreID IS NOT NULL
-GROUP BY 
-    c.CustomerID,
-    s.Name
+        WHEN c.StoreID IS NOT NULL THEN 'Company'
+        ELSE 'Individual'
+    END AS CustomerType,
+    DATEDIFF(day, MAX(soh.OrderDate), (SELECT MAX(OrderDate) FROM Sales.SalesOrderHeader)) AS RecencyDays,
+    DATEDIFF(day, MIN(soh.OrderDate), MAX(soh.OrderDate)) AS TenureDays,
+    COUNT(DISTINCT soh.SalesOrderID) AS Frequency,
+    SUM(soh.TotalDue) AS Monetary
+FROM Sales.SalesOrderHeader AS soh 
+INNER JOIN Sales.Customer AS c
+    ON soh.CustomerID = c.CustomerID
+GROUP BY
+    soh.CustomerID,
+    CASE
+        WHEN c.StoreID IS NOT NULL THEN 'Company'
+        ELSE 'Individual'
+    END
 ORDER BY 
-    TotRevenue DESC;
+    Monetary DESC;
