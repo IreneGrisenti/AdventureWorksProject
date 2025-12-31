@@ -2,7 +2,7 @@
 Projektet innehåller en komplett försäljningsanalys av AdventureWorks med fokus på produktstruktur, intäkter, tidsutveckling, kundbeteende och regional prestation.  
 
 ### Sammanfattning:
-- **Sortiment & försäljning**: Bikes och Components dominerar intäkterna (~$94,65M). Accessories och Clothing är mindre viktiga. Försäljning och ordervolym ökar stabilt 2022–2024 med tydliga säsongsmönster;
+- **Sortiment & försäljning**: Bikes och Components dominerar intäkterna (cirka $94,65M). Accessories och Clothing är mindre viktiga. Försäljning och ordervolym ökar stabilt 2022–2024 med tydliga säsongsmönster;
 - **Regioner**: Högst total försäljning i Southwest - US ($27,2M) och Canada ($18,4M). Högst genomsnittligt ordervärde i Southwest - US, France och Canada, drivet av företagskunder;
 - **Kunder**: B2B-kunder har högre ordervärde och årligt CLV än B2C. Champions och Loyal-segment genererar mest intäkter, At Risk-segmentet har fortsatt värde. Privatkunder har högre churn (≈39%) än företagskunder (≈27%), med ökning under 2025.
 
@@ -14,8 +14,9 @@ Projektet innehåller en komplett försäljningsanalys av AdventureWorks med fok
 
 ## Rapport
 
+### 1. Antal produkter per kategori
+- Produktsortimentet är tydligt koncentrerat till Components och Bikes, vilket indikerar att dessa kategorier är kärnan i företagets erbjudande.
 
-### Antal produkter per kategori
 | Kategori     | Antal Produkter |
 |-------------|----------|
 | Components  | 134      |
@@ -24,24 +25,28 @@ Projektet innehåller en komplett försäljningsanalys av AdventureWorks med fok
 | Accessories | 29       |
 
 
-### Total försäljning per produktkategori
+### 2. Total försäljning per produktkategori
 ![alt text](img/TotalFörsäljningPerProduktkategori.png)
 
-### Försäljningstrend per månad
+### 3. Försäljningstrend per månad
+- Försäljningen har en tydligt uppåtgående trend över hela perioden. De mycket låga värdena i maj och juni 2025 avviker från övriga observationer och bör därför tolkas med försiktighet samt undersökas vidare ur ett datakvalitetsperspektiv.  
+
 ![- Viz](img/FörsäljningstrendPerMånad.png)
 
-### Försäljning och antal ordrar per år
-| År   | Ant Ordrar | Försäljning |
+### 4. Försäljning och antal ordrar per år  
+| År   | Antal Ordrar | Försäljning |
 |------|--------|-------------|
 | 2022 | 1692   | $16.3M      |
 | 2023 | 3830   | $35.5M      |
 | 2024 | 14244  | $49M        |
 | 2025 | 11699  | $22.3M      |
 
-### Top 10 produkter efter försäljning
+### 5. Top 10 produkter efter försäljning
 ![alt text](img/Top10ProdukterEfterFörsäljning.png)
 
-### Försäljning och antal kunder per region
+### 6. Försäljning och antal kunder per region
+- Southwest - US är den starkaste regionen med högst försäljning och flest kunder.
+
 | Region          | Försäljning     | Ant Kunder |
 |-----------------|-------------|---------------|
 | Southwest - US  | $27.1M  | 4565          |
@@ -56,12 +61,12 @@ Projektet innehåller en komplett försäljningsanalys av AdventureWorks med fok
 | Germany         | $5.4M   | 1812          |
 
 
-### Genomsnittligt ordervärde per region och kundtyp
+### 7. Genomsnittligt ordervärde per region och kundtyp
 ![- Viz](img/GenomsnittligtOrdervärdePerRegionOchKundtyp.png)
 
 
 ## Djupanalys - Kundvärde-analys  
-### Mest värdefulla kunder  
+### 1. Mest värdefulla kunder  
 |Kund                               |Intäkt  |
 |-----------------------------------|--------|
 |Brakes and Gears                   | $989184|
@@ -71,20 +76,36 @@ Projektet innehåller en komplett försäljningsanalys av AdventureWorks med fok
 |Retail Mall                        | $901346|
 |Corner Bicycle Supply              | $887090|
 
-### Customer churn trend  
+### 2. Customer churn trend  
+- Privatkunder står för en stor majoritet av churn, medan företagskunder påverkas i betydligt mindre utsträckning.
+
+|Kundtyp   | Churned|  Total| Procentsats|
+|----------|--------|-------|--------|
+|Company   |     173|    635|     27%|
+|Individual|    7184|  18484|     39%|
+
 ![alt text](img/CustomerChurn.png)  
 
-### Kundgrupper att prioritera  
+### 3. Kundgrupper att prioritera  
+- För att segmentera kunderna och identifiera vilka grupper som bör prioriteras användes **RFM-ramverket**, där varje kund poängsattes utifrån **Recency**, **Frequency** och **Monetary**. Dessa poäng användes för att dela in kunderna i fem huvudsakliga kundgrupper:
+    - **Champions** - högspenderande kunder;
+    - **Loyal** - återkommande kunder;
+    - **At Risk** - värdefulla kunder som inte har handlat nyligen;
+    - **New Customers** - nyligen tillkomna kunder med begränsad historik;
+    - **Churned** - kunder som inte köpt på länge.  
+
 ![alt text](img/GenomsnittligIntäktPerSegmentOchKundtyp.png)  
 
-### Customer lifetime value per segment   
-|Segment  |  Företagskund  |Privatkund|
-|--------------|-----------|----------|
-|At Risk       |107459.21  |   5013.62|
-|Champion      |111319.44  |   3819.21|
-|Churned       |   130.11  |   1030.99|
-|Loyal         | 99662.98  |   2463.80|
-|New Customer  |      NaN  |   3534.92|
+### 4. Customer lifetime value per segment   
+- Eftersom endast tre års försäljningsdata finns tillgänglig beräknas ett **historiskt årligt CLV**, där kundernas totala köp skalas till ett års genomsnitt.  
+
+|Segment  |  Företagskund|Privatkund|
+|------------|---------|----------|
+|Champion    |  $111319|     $3819|
+|At Risk     |  $107459|     $5013|
+|Loyal       |   $99662|     $2463|
+|Churned     |     $130|     $1030|
+|New Customer|      NaN|     $3534|
 
 ## Miljö
 - Python: 3.13.7
