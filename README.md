@@ -9,7 +9,7 @@ Projektet innehåller en komplett försäljningsanalys av AdventureWorks med fok
 ### Rekommendationer
 - **Fokusera kärnprodukter**: Prioritera Bikes och Components i lager, marknadsföring och kampanjer.
 - **Säsongsplanering**: Anpassa lager och kampanjer efter försäljningscykler.
-- **Regionfokus**: Extra fokus på Southwest – US och Canada; analysera lågpresterande regioner.
+- **Regionfokus**: Extra fokus på Southwest - US och Canada; analysera lågpresterande regioner.
 - **Kundlojalitet & retention**: Engagera Champions och Loyal kunder, återaktivera At Risk, minska B2C-churn med riktade program.
 
 ## Rapport
@@ -29,7 +29,7 @@ Projektet innehåller en komplett försäljningsanalys av AdventureWorks med fok
 ![alt text](img/TotalFörsäljningPerProduktkategori.png)
 
 ### 3. Försäljningstrend per månad
-- Försäljningen har en tydligt uppåtgående trend över hela perioden. De mycket låga värdena i maj och juni 2025 avviker från övriga observationer och bör därför tolkas med försiktighet samt undersökas vidare ur ett datakvalitetsperspektiv.  
+- Försäljningen har en tydligt uppåtgående trend över hela perioden. De mycket låga värdena i maj och juni 2025 avviker från övriga observationer och bör undersökas vidare ur ett datakvalitetsperspektiv.  
 
 ![- Viz](img/FörsäljningstrendPerMånad.png)
 
@@ -69,12 +69,12 @@ Projektet innehåller en komplett försäljningsanalys av AdventureWorks med fok
 ### 1. Mest värdefulla kunder  
 |Kund                               |Intäkt  |
 |-----------------------------------|--------|
-|Brakes and Gears                   | $989184|
-|Excellent Riding Supplies          | $961675|
-|Vigorous Exercise Company          | $954021|
-|Totes & Baskets Company            | $919801|
-|Retail Mall                        | $901346|
-|Corner Bicycle Supply              | $887090|
+|Brakes and Gears                   | $989,184|
+|Excellent Riding Supplies          | $961,675|
+|Vigorous Exercise Company          | $954,021|
+|Totes & Baskets Company            | $919,801|
+|Retail Mall                        | $901,346|
+|Corner Bicycle Supply              | $887,090|
 
 ### 2. Customer churn trend  
 - Privatkunder står för en stor majoritet av churn, medan företagskunder påverkas i betydligt mindre utsträckning.
@@ -100,12 +100,12 @@ Projektet innehåller en komplett försäljningsanalys av AdventureWorks med fok
 - Eftersom endast tre års försäljningsdata finns tillgänglig beräknas ett **historiskt årligt CLV**, där kundernas totala köp skalas till ett års genomsnitt.  
 
 |Segment  |  Företagskund|Privatkund|
-|------------|---------|----------|
-|Champion    |  $111319|     $3819|
-|At Risk     |  $107459|     $5013|
-|Loyal       |   $99662|     $2463|
-|Churned     |     $130|     $1030|
-|New Customer|      NaN|     $3534|
+|------------|----------|----------|
+|Champion    |  $111,319|     $3819|
+|At Risk     |  $107,459|     $5013|
+|Loyal       |   $99,662|     $2463|
+|Churned     |      $130|     $1030|
+|New Customer|       NaN|     $3534|
 
 ## Miljö
 - Python: 3.13.7
